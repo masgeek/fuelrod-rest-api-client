@@ -1,0 +1,17 @@
+name: Commit messages
+
+on:
+  pull_request:
+    branches: ["develop", "main"]
+
+permissions:
+  contents: read
+
+jobs:
+  commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: masgeek/commitsmith@main # pin a tag or SHA in real projects
